@@ -1,0 +1,10 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+  # هذا السطر يمنع البناء التلقائي إلا إذا تغيرت ملفات السيرفر
+  ignore = "git diff --quiet HEAD^ HEAD . /netlify/functions/"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200

@@ -1,6 +1,6 @@
 // Configuration
 const scopes = ['username', 'payments'];
-const BACKEND_URL = "https://YOUR-BACKEND-URL.com"; // استبدل هذا برابط السيرفر الخاص بك
+const BACKEND_URL = "https://sage-kulfi-9f0917.netlify.app/.netlify/functions/pi-proxy"; // رابط Netlify الخاص بك
 
 // UI Elements
 const btnAuth = document.getElementById('btn-auth');
@@ -85,22 +85,20 @@ btnPay.addEventListener('click', async () => {
             console.log("Ready for approval:", paymentId);
             showMessage("بانتظار موافقة السيرفر...", "success");
             
-            // استدعاء السيرفر الخاص بك للموافقة
-            await fetch(`${BACKEND_URL}/approve`, {
+            await fetch(BACKEND_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ paymentId })
+                body: JSON.stringify({ action: 'approve', paymentId })
             });
         },
         onReadyForServerCompletion: async (paymentId, txid) => {
             console.log("Ready for completion:", paymentId, txid);
             showMessage("إتمام العملية...", "success");
 
-            // استدعاء السيرفر لإتمام العملية
-            await fetch(`${BACKEND_URL}/complete`, {
+            await fetch(BACKEND_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ paymentId, txid })
+                body: JSON.stringify({ action: 'complete', paymentId, txid })
             });
             
             showMessage("تمت العملية بنجاح!", "success");
